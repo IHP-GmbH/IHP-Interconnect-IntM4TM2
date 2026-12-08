@@ -9,6 +9,11 @@ interposer PDK.
 IHP applies the same methods, with the same parameters, to IHP SG13G2 and IHP SG13CMOS5L
 dies; each method lists the die processes it attaches as `die_processes`.
 
+A method's `connection_stack.layers` are listed bottom (interposer side) first. That order is
+the .chiplet format's rule for `connection_stacks` (CHIPLET_FORMAT_SPEC.md, section
+"Connection Stacks", in the chiplet-spec repository); this registry follows it and states no
+order of its own.
+
 ## Use
 
 It runs in the ADK-Tools image. The container page,
