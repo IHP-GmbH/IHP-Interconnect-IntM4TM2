@@ -89,7 +89,7 @@
                   "properties": {
                     "name": {"type": "string"},
                     "material": {"type": "string"},
-                    "height": {"type": "number", "exclusiveMinimum": 0},
+                    "height": {"type": "number", "exclusiveMinimum": 0, "description": "Layer height in um as placed, before reflow; for a solder ball it is the ball before reflow. The reflowed height (standoff) is the bumping provider's and is not stated here."},
                     "diameter": {"type": "number", "exclusiveMinimum": 0}
                   }
                 }

@@ -14,6 +14,10 @@ the .chiplet format's rule for `connection_stacks` (CHIPLET_FORMAT_SPEC.md, sect
 "Connection Stacks", in the chiplet-spec repository); this registry follows it and states no
 order of its own.
 
+Layer heights are as placed, before reflow: the 80 um of `sbump_sac305` is the ball before
+reflow. The reflowed height, like the under-bump metallization and the reflow profile, is the
+bumping provider's and is not stated in this registry.
+
 ## Use
 
 It runs in the ADK-Tools image. The container page,
