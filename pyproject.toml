@@ -47,10 +47,13 @@ markers = [
 # fragment; any other skip fails the tier. T0 deselects the parity cases, and
 # T1 installs the reference they import. One parity case needs a reference
 # reader of registry 1.2 (chiplet-format-io 1.25.0 or newer); until the pinned
-# reader is that new, it skips, and this entry says so.
+# reader is that new, it skips, and this entry says so. The whole VendorX demo
+# needs the ADK and the klayout program, which no tier has; it runs where the
+# ADK-Tools image build runs this suite, with both in place.
 [tool.tierrun]
 declared-skips = [
     {reason = "reader predates registry 1.2", nodeid = "test_fab_params.py::test_parity_with_reference"},
+    {reason = "needs the ADK beside this repository and the klayout program", nodeid = "test_vendorx_demo.py::test_the_demo_passes_with_the_real_deck"},
 ]
 
 # Each mutation must turn its tier red on the runner: with the padding
