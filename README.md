@@ -44,6 +44,9 @@ Released as part of the IHP Open ADK. The release page lists the commit of every
 repository in each release:
 https://ihp-open-adk-docs.readthedocs.io/en/latest/install/00_release.html
 
+This PDK has its own version number, in VERSION. The release tag, such as v2027.01, names the
+whole set of tools. CITATION.cff says how to cite this PDK.
+
 ## License
 
 Apache-2.0. See `LICENSE`.
