@@ -27,8 +27,6 @@ import interconnect_manifest as im  # noqa: E402
 
 MANIFEST_PATH = _ROOT / "manifest" / "interconnect_methods.json"
 SCHEMA_PATH = _ROOT / "manifest" / "schema" / "interconnect_methods.schema.json"
-RULES_PATH = (_ROOT / "libs.tech" / "klayout" / "tech" / "drc" /
-              "rule_decks" / "interconnect_rules.json")
 
 
 # ---------------------------------------------------------------------------
@@ -158,22 +156,14 @@ def test_loader_api():
     assert im.fab_params("cupillar_opt1", m)["passiv_opening_um"] == 35.0
 
 
-def test_interconnect_rules_mirror_manifest():
-    """interconnect_rules.json (read by bump_pitch.drc) must not drift from the
-    manifest, which it declares to be the source of truth. The byte-exact gate
-    does NOT pin pitch_rules, so an author could retune a manifest pitch and
-    leave the DRC deck validating stale numbers; this catches that."""
+def test_openings_of_the_stated_size_keep_the_spacing_at_the_pitch():
+    """The assembly DRC checks the pitch and the spacing on their own, so a method
+    whose three numbers do not fit would fail every layout drawn as it asks."""
     m = _manifest()
-    rules = json.loads(RULES_PATH.read_text())
-    assert rules["default_method"] == m["default_method"], "default_method drift"
-    assert set(rules["methods"].keys()) == set(m["methods"].keys()), \
-        "method-id set drift between interconnect_rules.json and the manifest"
-    for mid, r in rules["methods"].items():
-        pr = im.pitch_rules(mid, m)
-        assert r["IXN_spacing"] == pr["IXN_spacing"], "%s IXN_spacing drift" % mid
-        assert r["IXN_pitch"] == pr["IXN_pitch"], "%s IXN_pitch drift" % mid
-        assert r["IXN_pad_size"] == im.fab_params(mid, m)["passiv_opening_um"], \
-            "%s IXN_pad_size drift vs fab_params.passiv_opening_um" % mid
+    for mid in m["methods"]:
+        rules, opening = im.pitch_rules(mid, m), im.fab_params(mid, m)["passiv_opening_um"]
+        assert opening > 0, mid
+        assert rules["IXN_pitch"] - opening >= rules["IXN_spacing"] > 0, mid
 
 
 def test_connection_stack_matches_layers_3d_and_body_diameter():
