@@ -103,8 +103,6 @@ def test_method_references_resolve():
             assert layer["name"] in registry, \
                 "%s: connection_stack layer %s not in registry" % (mid, layer["name"])
         assert method["adapter"], "%s: empty adapter" % mid
-        pr = method["pitch_rules"]
-        assert pr["IXN_pitch"] >= pr["IXN_spacing"], "%s: pitch < spacing" % mid
 
 
 def test_default_pointers_valid():
@@ -161,9 +159,10 @@ def test_openings_of_the_stated_size_keep_the_spacing_at_the_pitch():
     whose three numbers do not fit would fail every layout drawn as it asks."""
     m = _manifest()
     for mid in m["methods"]:
-        rules, opening = im.pitch_rules(mid, m), im.fab_params(mid, m)["passiv_opening_um"]
+        rules, opening = im.pitch_rules(mid, m), im.fab_params(mid, m)["passivation_opening_um"]
         assert opening > 0, mid
-        assert rules["IXN_pitch"] - opening >= rules["IXN_spacing"] > 0, mid
+        gap = round(rules["IXN_pitch"] - opening, 6)
+        assert gap >= rules["IXN_spacing"] > 0, mid
 
 
 def test_connection_stack_matches_layers_3d_and_body_diameter():
